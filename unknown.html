@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenhouse</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background-color: #228B22; /* Forest green */
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      margin: 0;
+      position: relative;
+    }
+    /* Top-right small text */
+    .school-name {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 12px;
+      color: #fff;
+    }
+    form { 
+      background-color: white; 
+      padding: 20px; 
+      border-radius: 15px; 
+      box-shadow: 0 0 15px rgba(0,0,0,0.3); 
+      width: 90%; 
+      max-width: 400px; 
+    }
+    h1 { 
+      text-align: center; 
+      margin-bottom: 5px; 
+      font-size: 28px;
+    }
+    p { 
+      text-align: center; 
+      margin-top: 0; 
+      font-size: 16px; 
+      color: #228B22; /* Green color for subheading */
+    }
+    input, button { 
+      width: 100%; 
+      padding: 10px; 
+      margin: 8px 0; 
+      border-radius: 8px; 
+      border: 1px solid #ccc; 
+      font-size: 16px; 
+    }
+    button { 
+      background-color: #2ecc71; 
+      color: white; 
+      font-weight: bold; 
+      cursor: pointer; 
+    }
+    button:hover { 
+      background-color: #27ae60; 
+    }
+  </style>
+</head>
+<body>
+  <div class="school-name">St. Stephen’s Ajmer</div>
+
+  <form id="greenhouseForm">
+    <h1>🌿 Greenhouse 🌿</h1>
+    <p>We will never give up</p>
+
+    <input type="text" name="Name" placeholder="Student Name" required />
+    <input type="text" name="Class" placeholder="Class" required />
+    <input type="text" name="Activity" placeholder="Activity" required />
+    <input type="date" name="Date" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("greenhouseForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      await fetch("https://api.sheetbest.com/sheets/0b8c687a-462c-43f3-8086-510a9811d5b1", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert("Activity submitted successfully!");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
